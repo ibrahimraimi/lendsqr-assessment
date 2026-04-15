@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 import { Icon } from '@/components/Icons';
 import { FilterDropdown } from '@/components/common/FilterDropdown/FilterDropdown';
@@ -37,9 +37,20 @@ export const Table: React.FC<TableProps> = ({
   filterOptions,
 }) => {
   const [showFilter, setShowFilter] = useState(false);
+  const [filterPos, setFilterPos] = useState({ top: 0, left: 0 });
   const [activeActionRowId, setActiveActionRowId] = useState<number | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
-  const handleFilterToggle = () => {
+  const handleFilterToggle = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    if (!showFilter && wrapperRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const wrapperRect = wrapperRef.current.getBoundingClientRect();
+      setFilterPos({
+        top: rect.bottom - wrapperRect.top + 10,
+        left: rect.left - wrapperRect.left
+      });
+    }
     setShowFilter(!showFilter);
     if (onFilterClick) onFilterClick();
   };
@@ -58,28 +69,28 @@ export const Table: React.FC<TableProps> = ({
     setShowFilter(false);
   };
   return (
-    <div className="table-container">
-      <table className="table">
-        <thead className="table__head">
-          <tr>
-            {columns.map((col) => (
-              <th key={col.key} className="table__header-cell">
-                <div className="table__header-content" onClick={handleFilterToggle}>
-                  {col.header}
-                  <Icon name="FilterResults" className="table__filter-icon" />
-                </div>
-                {col.key === 'orgName' && (
-                  <FilterDropdown 
-                    isVisible={showFilter} 
-                    onClose={() => setShowFilter(false)}
-                    onFilter={handleFilterSubmit}
-                    onReset={handleFilterReset}
-                    organizations={filterOptions?.organizations}
-                    statuses={filterOptions?.statuses}
-                  />
-                )}
-              </th>
-            ))}
+    <div className="table-wrapper" style={{ position: 'relative' }} ref={wrapperRef}>
+      <FilterDropdown 
+        isVisible={showFilter} 
+        onClose={() => setShowFilter(false)}
+        onFilter={handleFilterSubmit}
+        onReset={handleFilterReset}
+        organizations={filterOptions?.organizations}
+        statuses={filterOptions?.statuses}
+        style={{ top: filterPos.top, left: filterPos.left, position: 'absolute' }}
+      />
+      <div className="table-container">
+        <table className="table">
+          <thead className="table__head">
+            <tr>
+              {columns.map((col) => (
+                <th key={col.key} className="table__header-cell">
+                  <div className="table__header-content" onClick={handleFilterToggle}>
+                    {col.header}
+                    <Icon name="FilterResults" className="table__filter-icon" />
+                  </div>
+                </th>
+              ))}
             {/* Empty th for action menu */}
             {onActionClick && (
               <th className="table__header-cell" style={{ width: "40px" }}></th>
@@ -132,5 +143,6 @@ export const Table: React.FC<TableProps> = ({
         </tbody>
       </table>
     </div>
+  </div>
   );
 };

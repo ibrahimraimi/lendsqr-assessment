@@ -10,6 +10,7 @@ interface FilterDropdownProps {
   onReset: () => void;
   organizations?: string[];
   statuses?: string[];
+  style?: React.CSSProperties;
 }
 
 export const FilterDropdown: React.FC<FilterDropdownProps> = ({
@@ -19,6 +20,7 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
   onReset,
   organizations = [],
   statuses = [],
+  style,
 }) => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
@@ -75,7 +77,7 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
   };
 
   return (
-    <div className="filter-dropdown" ref={dropdownRef} onClick={(e) => e.stopPropagation()}>
+    <div className="filter-dropdown" style={style} ref={dropdownRef} onClick={(e) => e.stopPropagation()}>
       <form onSubmit={handleSubmit}>
         <div className="filter-dropdown__field">
           <label>Organization</label>
