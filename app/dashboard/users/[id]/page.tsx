@@ -6,6 +6,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { api } from '@/lib/api';
 import type { UserDB } from '@/lib/db';
 import { Button } from '@/components/common/Button/Button';
+import { Icon } from '@/components/Icons';
 
 import "./page.scss"
 
@@ -38,7 +39,8 @@ const UserDetails: React.FC = () => {
   return (
     <div className="user-details">
       <button className="user-details__back" onClick={() => router.push('/dashboard/users')}>
-        &#8592; Back to Users
+        <Icon name='ArrowBack' className='user-details__back-icon' />
+        <span className='user-details__back-text'>Back to Users</span>
       </button>
 
       <div className="user-details__header">
@@ -53,9 +55,7 @@ const UserDetails: React.FC = () => {
         <div className="user-details__profile-info">
           <div className="user-details__avatar">
              <div className="user-details__avatar-placeholder">
-               <svg viewBox="0 0 24 24" fill="none" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-                 <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#213F7D"/>
-               </svg>
+               <Icon name='UserProfile' />
              </div>
           </div>
           <div className="user-details__name-tier">
@@ -67,7 +67,7 @@ const UserDetails: React.FC = () => {
              <p>User's Tier</p>
              <div className="user-details__stars">
                {Array.from({ length: 3 }).map((_, i) => (
-                 <span key={i}>{i < userData.tier ? '★' : '☆'}</span>
+                 <span key={i}>{i < userData.tier ? <Icon name='StarSolid' /> : <Icon name='StarOutline' />}</span>
                ))}
              </div>
           </div>

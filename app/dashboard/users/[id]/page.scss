@@ -8,6 +8,7 @@
   &__back {
     display: flex;
     align-items: center;
+    gap: 15px;
     background: none;
     border: none;
     color: $text-secondary;
@@ -15,9 +16,26 @@
     cursor: pointer;
     margin-bottom: 30px;
     align-self: flex-start;
+    transition: color 0.2s;
+    text-decoration: none;
+
+    &__back-icon {
+      width: 16px;
+      height: 16px;
+      transition: filter 0.2s;
+    }
+
+    &__back-text {
+      font-size: 16px;
+      color: inherit;
+    }
 
     &:hover {
       color: $primary-color;
+
+      .user-details__back-icon {
+        filter: invert(74%) sepia(51%) saturate(542%) hue-rotate(130deg) brightness(91%) contrast(88%);
+      }
     }
   }
 
@@ -107,8 +125,14 @@
   }
 
   &__stars {
+    display: flex;
+    gap: 4px;
     color: #E9B200;
-    font-size: 18px;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &__bank-info {
