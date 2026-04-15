@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import './Input.scss';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -13,15 +13,22 @@ export const Input: React.FC<InputProps> = ({
   className = '',
   ...props
 }) => {
+  const generatedId = useId();
+  const id = props.id || props.name || generatedId;
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === 'password';
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
 
   return (
     <div className={`input-group ${className}`}>
-      {label && <label className="input-group__label">{label}</label>}
+      {label && <label htmlFor={id} className="input-group__label">{label}</label>}
       <div className={`input-group__wrapper ${error ? 'input-group__wrapper--error' : ''}`}>
-        <input className="input-group__input" type={inputType} {...props} />
+        <input 
+          id={id}
+          className="input-group__input" 
+          type={inputType} 
+          {...props} 
+        />
         {isPassword && (
           <button
             type="button"

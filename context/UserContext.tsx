@@ -41,6 +41,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [currentPage, setCurrentPage] = useState(1);
   const [usersPerPage, setUsersPerPage] = useState(100);
   const [loading, setLoading] = useState(true);
+  const [activeCriteria, setActiveCriteria] = useState<any>(null);
   const [stats, setStats] = useState({
     total: 0,
     active: 0,
@@ -80,23 +81,44 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     fetchUsers();
   }, []);
 
-  // Filter based on global search term
+  // Consolidated filtering (global search + criteria)
   useEffect(() => {
     if (loading) return;
     
     const timeout = setTimeout(() => {
-      const filtered = users.filter(user => 
-        user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        user.phone.includes(searchTerm) ||
-        user.orgName.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      setFilteredUsers(filtered);
+      let result = [...users];
+
+      // Apply Global Search
+      if (searchTerm) {
+        const lowerSearch = searchTerm.toLowerCase();
+        result = result.filter(user => 
+          user.username.toLowerCase().includes(lowerSearch) ||
+          user.email.toLowerCase().includes(lowerSearch) ||
+          user.phone.includes(searchTerm) ||
+          user.orgName.toLowerCase().includes(lowerSearch)
+        );
+      }
+
+      // Apply Criteria Filters
+      if (activeCriteria) {
+        result = result.filter((user) => {
+          const matchOrg = !activeCriteria.org || user.orgName === activeCriteria.org;
+          const matchUsername = !activeCriteria.username || user.username.toLowerCase().includes(activeCriteria.username.toLowerCase());
+          const matchEmail = !activeCriteria.email || user.email.toLowerCase().includes(activeCriteria.email.toLowerCase());
+          const matchPhone = !activeCriteria.phone || user.phone.includes(activeCriteria.phone);
+          const matchStatus = !activeCriteria.status || user.status.toLowerCase() === activeCriteria.status.toLowerCase();
+          const matchDate = !activeCriteria.date || user.dateJoined.includes(activeCriteria.date);
+
+          return matchOrg && matchUsername && matchEmail && matchPhone && matchStatus && matchDate;
+        });
+      }
+
+      setFilteredUsers(result);
       setCurrentPage(1); 
     }, 300);
 
     return () => clearTimeout(timeout);
-  }, [searchTerm, users, loading]);
+  }, [searchTerm, activeCriteria, users, loading]);
 
   const paginatedUsers = useMemo(() => {
     const startIndex = (currentPage - 1) * usersPerPage;
@@ -113,24 +135,12 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const filterByCriteria = (criteria: any) => {
-    const filtered = users.filter((user) => {
-      const matchOrg = !criteria.org || user.orgName === criteria.org;
-      const matchUsername = !criteria.username || user.username.toLowerCase().includes(criteria.username.toLowerCase());
-      const matchEmail = !criteria.email || user.email.toLowerCase().includes(criteria.email.toLowerCase());
-      const matchPhone = !criteria.phone || user.phone.includes(criteria.phone);
-      const matchStatus = !criteria.status || user.status.toLowerCase() === criteria.status.toLowerCase();
-      const matchDate = !criteria.date || user.dateJoined.includes(criteria.date);
-
-      return matchOrg && matchUsername && matchEmail && matchPhone && matchStatus && matchDate;
-    });
-    setFilteredUsers(filtered);
-    setCurrentPage(1);
+    setActiveCriteria(criteria);
   };
 
   const resetFilters = () => {
-    setFilteredUsers(users);
+    setActiveCriteria(null);
     setSearchTerm('');
-    setCurrentPage(1);
   };
 
   return (

@@ -26,6 +26,7 @@ This application was engineered with a focus on **performance**, **scalability**
 - **Language**: TypeScript
 - **Styling**: Sass (SCSS)
 - **Storage**: IndexedDB (via `idb` library)
+- **Testing**: Vitest, React Testing Library
 - **Tooling**: Biome (Linting & Formatting)
 
 ## Getting Started
@@ -53,6 +54,19 @@ This application was engineered with a focus on **performance**, **scalability**
    ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Testing
+
+This project includes a comprehensive suite of tests covering business logic, UI components, and complex interaction flows.
+
+- **Unit Tests**: Verification of data persistence (IndexedDB), API wrappers, and utility logic.
+- **Component Tests**: Isolated testing of UI elements (Table, Inputs, Dropdowns) ensuring proper rendering and accessibility.
+- **Integration Tests**: Verification of state management and filtering logic within the `UserContext`.
+
+To run the full test suite:
+```bash
+npm run test
+```
 
 ## Development Workflow
 

@@ -35,7 +35,7 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Element;
-      if (target.closest('.table__header-content')) {
+      if (target && typeof target.closest === 'function' && target.closest('.table__header-content')) {
         return;
       }
       if (dropdownRef.current && !dropdownRef.current.contains(target)) {
@@ -80,9 +80,9 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
     <div className="filter-dropdown" style={style} ref={dropdownRef} onClick={(e) => e.stopPropagation()}>
       <form onSubmit={handleSubmit}>
         <div className="filter-dropdown__field">
-          <label>Organization</label>
+          <label htmlFor="filter-org">Organization</label>
           <div className="filter-dropdown__select-wrapper">
-            <select name="org" value={formData.org} onChange={handleChange}>
+            <select id="filter-org" name="org" value={formData.org} onChange={handleChange}>
               <option value="">Select</option>
               {organizations.map((org) => (
                 <option key={org} value={org}>
@@ -95,8 +95,9 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </div>
 
         <div className="filter-dropdown__field">
-          <label>Username</label>
+          <label htmlFor="filter-username">Username</label>
           <input
+            id="filter-username"
             type="text"
             name="username"
             placeholder="User"
@@ -106,8 +107,9 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </div>
 
         <div className="filter-dropdown__field">
-          <label>Email</label>
+          <label htmlFor="filter-email">Email</label>
           <input
+            id="filter-email"
             type="email"
             name="email"
             placeholder="Email"
@@ -117,9 +119,10 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </div>
 
         <div className="filter-dropdown__field">
-          <label>Date</label>
+          <label htmlFor="filter-date">Date</label>
           <div className="filter-dropdown__input-wrapper">
             <input
+              id="filter-date"
               type="text"
               name="date"
               placeholder="Date"
@@ -133,8 +136,9 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </div>
 
         <div className="filter-dropdown__field">
-          <label>Phone Number</label>
+          <label htmlFor="filter-phone">Phone Number</label>
           <input
+            id="filter-phone"
             type="text"
             name="phone"
             placeholder="Phone Number"
@@ -144,9 +148,9 @@ export const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </div>
 
         <div className="filter-dropdown__field">
-          <label>Status</label>
+          <label htmlFor="filter-status">Status</label>
           <div className="filter-dropdown__select-wrapper">
-            <select name="status" value={formData.status} onChange={handleChange}>
+            <select id="filter-status" name="status" value={formData.status} onChange={handleChange}>
               <option value="">Select</option>
               {statuses.map((status) => (
                 <option key={status} value={status}>

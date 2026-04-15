@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 import { Icon } from '@/components/Icons';
 import './Select.scss';
@@ -14,11 +14,14 @@ export const Select: React.FC<SelectProps> = ({
   className = '',
   ...props
 }) => {
+  const generatedId = useId();
+  const id = props.id || props.name || generatedId;
+
   return (
     <div className={`select-group ${className}`}>
-      {label && <label className="select-group__label">{label}</label>}
+      {label && <label htmlFor={id} className="select-group__label">{label}</label>}
       <div className="select-group__wrapper">
-        <select className="select-group__input" {...props}>
+        <select id={id} className="select-group__input" {...props}>
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
