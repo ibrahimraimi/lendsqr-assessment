@@ -83,4 +83,18 @@
     width: 24px;
     height: 24px;
   }
+  &__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: $text-secondary;
+    
+    p {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
 }

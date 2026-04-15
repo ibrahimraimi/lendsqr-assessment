@@ -87,35 +87,48 @@ export const Table: React.FC<TableProps> = ({
           </tr>
         </thead>
         <tbody className="table__body">
-          {data.map((row, idx) => (
-            <tr key={idx} className="table__row">
-              {columns.map((col) => (
-                <td key={col.key} className="table__cell">
-                  {col.render ? col.render(row[col.key], row) : row[col.key]}
-                </td>
-              ))}
-              {onActionClick && (
-                <td className="table__cell table__cell--action">
-                  <button
-                    className="table__action-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveActionRowId(activeActionRowId === row.id ? null : row.id);
-                    }}
-                  >
-                    <Icon name="OptionMore" className="table__action-icon" />
-                  </button>
-                  <ActionDropdown 
-                    isVisible={activeActionRowId === row.id}
-                    onClose={() => setActiveActionRowId(null)}
-                    onViewDetails={() => onActionClick(row)}
-                    onBlacklist={() => onStatusChange?.(row, 'Blacklisted')}
-                    onActivate={() => onStatusChange?.(row, 'Active')}
-                  />
-                </td>
-              )}
+          {data.length === 0 ? (
+            <tr className="table__row table__row--empty">
+              <td 
+                colSpan={columns.length + (onActionClick ? 1 : 0)} 
+                className="table__cell table__cell--empty"
+              >
+                <div className="table__empty-state">
+                  <p>No records found matching your selection.</p>
+                </div>
+              </td>
             </tr>
-          ))}
+          ) : (
+            data.map((row, idx) => (
+              <tr key={idx} className="table__row">
+                {columns.map((col) => (
+                  <td key={col.key} className="table__cell">
+                    {col.render ? col.render(row[col.key], row) : row[col.key]}
+                  </td>
+                ))}
+                {onActionClick && (
+                  <td className="table__cell table__cell--action">
+                    <button
+                      className="table__action-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveActionRowId(activeActionRowId === row.id ? null : row.id);
+                      }}
+                    >
+                      <Icon name="OptionMore" className="table__action-icon" />
+                    </button>
+                    <ActionDropdown 
+                      isVisible={activeActionRowId === row.id}
+                      onClose={() => setActiveActionRowId(null)}
+                      onViewDetails={() => onActionClick(row)}
+                      onBlacklist={() => onStatusChange?.(row, 'Blacklisted')}
+                      onActivate={() => onStatusChange?.(row, 'Active')}
+                    />
+                  </td>
+                )}
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
