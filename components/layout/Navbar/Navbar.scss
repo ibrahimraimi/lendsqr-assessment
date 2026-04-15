@@ -1,0 +1,150 @@
+@use "sass:color";
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  height: 80px;
+  background-color: $bg-white;
+  box-shadow: 3px 0px 20px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+
+  @media (max-width: 768px) {
+    padding: 0 30px;
+    height: 60px;
+    justify-content: space-between;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    width: 280px;
+    padding-left: $spacing-xl;
+    
+    @media (max-width: 768px) {
+      width: auto;
+      padding-left: 0;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    
+    img {
+      height: 30px;
+    }
+  }
+
+  &__search {
+    display: flex;
+    align-items: stretch;
+    width: 400px;
+    margin-left: 60px;
+    height: 50px;
+    
+    @include respond-to('md') {
+      display: flex;
+    }
+    
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__search-input {
+    flex: 1;
+    padding: 0 20px;
+    border: 1px solid rgba(84, 95, 125, 0.15);
+    border-right: none;
+    border-radius: $border-radius-md 0 0 $border-radius-md;
+    font-size: 14px;
+    color: $text-secondary;
+    
+    &::placeholder {
+      color: rgba(84, 95, 125, 0.4);
+    }
+  }
+
+  &__search-btn {
+    background-color: $primary-color;
+    border: none;
+    padding: 0 20px;
+    width: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 $border-radius-md $border-radius-md 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    &:hover {
+      background-color: color.adjust($primary-color, $lightness: -5%);
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xl;
+    margin-left: auto;
+    padding-right: 60px;
+    
+    @media (max-width: 768px) {
+      padding-right: 0;
+    }
+  }
+
+  &__docs {
+    font-size: 16px;
+    color: $text-primary;
+    text-decoration: underline;
+    
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__notification {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    cursor: pointer;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__username {
+    font-size: 16px;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  &__dropdown-icon {
+    width: 24px;
+  }
+}

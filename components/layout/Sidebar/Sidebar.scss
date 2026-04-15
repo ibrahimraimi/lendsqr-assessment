@@ -1,0 +1,87 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.sidebar {
+  width: 280px;
+  height: calc(100vh - 80px);
+  background-color: $bg-white;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.04);
+  overflow-y: auto;
+  position: sticky;
+  top: 80px;
+
+  &::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+
+  &__menu {
+    padding: $spacing-xl 0;
+  }
+
+  &__org-switcher,
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 10px $spacing-xl;
+    color: $text-secondary;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.05);
+      color: $text-primary;
+    }
+
+    &--active {
+      background-color: rgba($primary-color, 0.1);
+      color: $text-primary;
+      border-left: 3px solid $primary-color;
+      font-weight: 500;
+      
+      .sidebar__icon {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__org-switcher {
+    margin-bottom: $spacing-xl;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    opacity: 0.6;
+  }
+
+  &__icon-dropdown {
+    width: 12px;
+    margin-left: auto;
+  }
+
+  &__section {
+    margin-top: $spacing-lg;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__section-title {
+    padding: 0 $spacing-xl;
+    font-size: 12px;
+    color: $text-secondary;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__footer {
+    margin-top: $spacing-xl;
+    // padding: $spacing-xl 0;
+    border-top: 1px solid rgba(33, 63, 125, 0.06);
+  }
+}

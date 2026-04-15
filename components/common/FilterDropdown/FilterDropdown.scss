@@ -1,0 +1,110 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.filter-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: $z-index-dropdown;
+  width: 270px;
+  background-color: $bg-white;
+  border: 1px solid rgba(84, 95, 125, 0.14);
+  box-shadow: 3px 5px 20px rgba(0, 0, 0, 0.04);
+  border-radius: $border-radius-sm;
+  padding: $spacing-lg;
+  margin-top: $spacing-sm;
+
+  &__field {
+    margin-bottom: $spacing-lg;
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: $text-secondary;
+      margin-bottom: $spacing-xs;
+    }
+
+    input, select {
+      width: 100%;
+      height: 40px;
+      padding: 0 $spacing-md;
+      border: 1px solid $input-border;
+      border-radius: $border-radius-md;
+      font-size: 14px;
+      color: rgba(33, 63, 125, 0.7);
+      background-color: $bg-white;
+      outline: none;
+      transition: border-color 0.2s;
+
+      &:focus {
+        border-color: $primary-color;
+      }
+
+      &::placeholder {
+        color: rgba(33, 63, 125, 0.5);
+      }
+    }
+
+    select {
+      appearance: none;
+      cursor: pointer;
+    }
+  }
+
+  &__select-wrapper, &__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__select-icon, &__input-icon {
+    position: absolute;
+    right: $spacing-md;
+    pointer-events: none;
+    width: 14px;
+    height: 14px;
+    opacity: 0.7;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+  }
+
+  &__btn {
+    flex: 1;
+    height: 48px;
+    border-radius: $border-radius-md;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &--reset {
+      background-color: $bg-white;
+      border: 1px solid $text-secondary;
+      color: $text-secondary;
+
+      &:hover {
+        background-color: rgba(84, 95, 125, 0.05);
+      }
+    }
+
+    &--filter {
+      background-color: $primary-color;
+      border: none;
+      color: $bg-white;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+}

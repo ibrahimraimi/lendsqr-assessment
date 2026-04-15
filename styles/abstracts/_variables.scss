@@ -1,0 +1,43 @@
+// Colors
+$primary-color: #39CDCC;
+$secondary-color: #213F7D;
+$text-primary: #213F7D;
+$text-secondary: #545F7D;
+$text-light: #FFFFFF;
+$bg-primary: #FBFBFB;
+$bg-white: #FFFFFF;
+$border-color: rgba(33, 63, 125, 0.1);
+$input-border: rgba(84, 95, 125, 0.15);
+
+// Status Colors
+$status-active-color: #39CDCC;
+$status-active-bg: rgba(57, 205, 204, 0.1);
+$status-inactive-color: #545F7D;
+$status-inactive-bg: rgba(84, 95, 125, 0.1);
+$status-pending-color: #E9B200;
+$status-pending-bg: rgba(233, 178, 0, 0.1);
+$status-blacklisted-color: #E4033B;
+$status-blacklisted-bg: rgba(228, 3, 59, 0.1);
+
+// Typography
+$font-family-base: 'Work Sans', sans-serif;
+$font-size-base: 16px;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 40px;
+
+// Border Radius
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// Z-Index
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal: 1050;

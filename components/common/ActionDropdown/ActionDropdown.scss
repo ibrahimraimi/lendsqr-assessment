@@ -1,0 +1,43 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.action-dropdown {
+  position: absolute;
+  top: calc(100% - 10px);
+  right: 20px;
+  z-index: $z-index-dropdown;
+  width: 180px;
+  background-color: $bg-white;
+  border: 1px solid rgba(84, 95, 125, 0.04);
+  box-shadow: 3px 5px 20px rgba(0, 0, 0, 0.04);
+  border-radius: $border-radius-sm;
+  padding: $spacing-md 0;
+  display: flex;
+  flex-direction: column;
+
+  &__item {
+    width: 100%;
+    padding: $spacing-sm $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: $text-secondary;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+
+    &:hover {
+      background-color: rgba($text-secondary, 0.05);
+    }
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+  }
+}

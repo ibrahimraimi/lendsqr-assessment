@@ -1,0 +1,86 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: $bg-white;
+  @include card-shadow;
+  padding: $spacing-xl;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  &__head {
+    border-bottom: 1px solid $border-color;
+  }
+
+  &__header-cell {
+    position: relative;
+    padding: $spacing-md 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-secondary;
+    text-transform: uppercase;
+  }
+
+  &__header-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__filter-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__row {
+    border-bottom: 1px solid $border-color;
+    transition: background-color 0.2s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: rgba($primary-color, 0.02);
+    }
+  }
+
+  &__cell {
+    padding: $spacing-md 0;
+    font-size: 14px;
+    color: $text-secondary;
+    
+    &--action {
+      text-align: right;
+      position: relative;
+    }
+  }
+
+  &__action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    
+    &:hover {
+      background-color: $border-color;
+    }
+  }
+
+  &__action-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

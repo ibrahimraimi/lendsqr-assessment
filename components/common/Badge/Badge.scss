@@ -1,0 +1,32 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  
+  &--active {
+    background-color: $status-active-bg;
+    color: $status-active-color;
+  }
+  
+  &--inactive {
+    background-color: $status-inactive-bg;
+    color: $status-inactive-color;
+  }
+  
+  &--pending {
+    background-color: $status-pending-bg;
+    color: $status-pending-color;
+  }
+  
+  &--blacklisted {
+    background-color: $status-blacklisted-bg;
+    color: $status-blacklisted-color;
+  }
+}

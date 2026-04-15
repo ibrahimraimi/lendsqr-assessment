@@ -1,0 +1,64 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(84, 95, 125, 0.15);
+    border-radius: $border-radius-sm;
+    background-color: $bg-white;
+    transition: border-color 0.3s;
+
+    &:focus-within {
+      border-color: $primary-color;
+    }
+
+    &--error {
+      border-color: #E4033B;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    border: none;
+    padding: 18px 16px;
+    font-size: 14px;
+    color: $text-secondary;
+    background: transparent;
+    border-radius: $border-radius-sm;
+
+    &::placeholder {
+      color: rgba(84, 95, 125, 0.4);
+    }
+  }
+
+  &__toggle {
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 0 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  &__error {
+    font-size: 12px;
+    color: #E4033B;
+  }
+}

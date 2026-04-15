@@ -1,0 +1,116 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-xl 0;
+  margin-top: $spacing-xl;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: $text-secondary;
+  }
+
+  &__select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__select {
+    appearance: none;
+    background-color: rgba($text-primary, 0.05);
+    border: none;
+    border-radius: $border-radius-sm;
+    padding: $spacing-xs $spacing-xl $spacing-xs $spacing-md;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+    cursor: pointer;
+    min-width: 80px;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__select-icon {
+    position: absolute;
+    right: 8px;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    color: $text-primary;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: rgba($text-primary, 0.1);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: $text-primary;
+    transition: all 0.2s;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+      background-color: rgba($text-primary, 0.2);
+    }
+
+    img {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &__pages {
+    display: flex;
+    gap: 2px;
+  }
+
+  &__page {
+    background: none;
+    border: none;
+    padding: $spacing-xs 8px;
+    font-size: 14px;
+    color: $text-secondary;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+
+    &--active {
+      color: $text-primary;
+      font-weight: 600;
+    }
+
+    &--ellipsis {
+      cursor: default;
+    }
+
+    &:not(&--active):not(&--ellipsis):hover {
+      background-color: rgba($text-primary, 0.05);
+    }
+  }
+}
