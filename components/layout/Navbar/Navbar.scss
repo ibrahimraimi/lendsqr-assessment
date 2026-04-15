@@ -25,6 +25,10 @@
     width: 280px;
     padding-left: $spacing-xl;
     
+    @media (max-width: 1024px) {
+      width: 80px;
+    }
+    
     @media (max-width: 768px) {
       width: auto;
       padding-left: 0;
@@ -51,6 +55,11 @@
       display: flex;
     }
     
+    @media (max-width: 1024px) {
+      width: 300px;
+      margin-left: 30px;
+    }
+
     @media (max-width: 768px) {
       display: none;
     }
@@ -96,6 +105,11 @@
     margin-left: auto;
     padding-right: 60px;
     
+    @media (max-width: 1024px) {
+      padding-right: 30px;
+      gap: $spacing-lg;
+    }
+
     @media (max-width: 768px) {
       padding-right: 0;
     }
@@ -142,9 +156,17 @@
     font-size: 16px;
     font-weight: 500;
     color: $text-primary;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
 
   &__dropdown-icon {
     width: 24px;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
   }
 }

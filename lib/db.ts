@@ -99,7 +99,7 @@ export async function updateUser(id: string, updates: Partial<UserDB>): Promise<
 
 export async function checkDBIsEmpty(): Promise<boolean> {
   const db = await initDB();
-  if (!db) return true; // Pretend empty in SSR
+  if (!db) return true;
   const count = await db.count('users');
   return count === 0;
 }

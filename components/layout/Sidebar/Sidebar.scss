@@ -81,7 +81,42 @@
 
   &__footer {
     margin-top: $spacing-xl;
-    // padding: $spacing-xl 0;
     border-top: 1px solid rgba(33, 63, 125, 0.06);
+  }
+
+  @media (max-width: 1024px) {
+    width: 80px;
+
+    &__org-switcher,
+    &__item {
+      padding: 15px 0;
+      justify-content: center;
+
+      span {
+        display: none;
+      }
+    }
+
+    &__icon {
+      margin-right: 0;
+      width: 20px;
+      height: 20px;
+    }
+
+    &__icon-dropdown {
+      display: none;
+    }
+
+    &__section-title {
+      display: none;
+    }
+
+    &__org-switcher {
+      margin-bottom: $spacing-md;
+    }
+    
+    &__item--active {
+      padding-left: 0; // Prevent content jump
+    }
   }
 }
